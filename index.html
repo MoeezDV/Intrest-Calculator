@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interest Calculator</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      form {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        width: 300px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #007bff;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #0056b3;
+      }
+
+      #intrest {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+        color: #333;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div>
+      <form onsubmit="intrestcalculator(); return false">
+        <input
+          type="text"
+          id="IP"
+          name="IP"
+          placeholder="Enter principal amount"
+        />
+        <input
+          type="text"
+          id="IR"
+          name="IR"
+          placeholder="Enter interest rate"
+        />
+        <input type="text" id="IT" name="IT" placeholder="Enter time" />
+        <button>Calculate</button>
+      </form>
+
+      <div id="intrest"></div>
+    </div>
+
+    <script>
+      function intrestcalculator() {
+        const IPRef = document.querySelector("#IP");
+        const IRRef = document.querySelector("#IR");
+        const ITRef = document.querySelector("#IT");
+        const intrestDivRef = document.querySelector("#intrest");
+
+        let IP = Number(IPRef.value);
+        let IR = Number(IRRef.value);
+        let IT = Number(ITRef.value);
+
+        const intrest = (IP * IR * IT) / 12 / 100;
+        intrestDivRef.innerHTML = "Interest: " + intrest;
+      }
+    </script>
+  </body>
+</html>
